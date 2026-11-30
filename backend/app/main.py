@@ -10,6 +10,7 @@ from app.api.macro_routes import router as macro_router
 from app.api.ml_routes import router as ml_router
 from app.api.spatial_routes import router as spatial_router
 from app.api.sdr_routes import router as sdr_router
+from app.api.voice_routes import router as voice_router
 from app.core.config import settings
 from app.models.database import init_db
 
@@ -72,8 +73,8 @@ def create_app() -> FastAPI:
     application.include_router(ml_router)
     application.include_router(macro_router)
     application.include_router(sdr_router)
-    application.include_router(sdr_router)
     application.include_router(audit_router)
+    application.include_router(voice_router)
 
     return application
 
