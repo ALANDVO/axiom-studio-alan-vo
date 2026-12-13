@@ -4,7 +4,7 @@ Each round completes one feature or repair. Future items are planned, not implem
 
 ## Current round
 
-anomaly-detector-improvements
+voice-multimodal-hud
 
 ## Roadmap
 
@@ -52,11 +52,15 @@ Tests: `Manual API verification: /api/sdr/config, /api/sdr/start, /api/sdr/stop`
 
 ### voice-multimodal-hud — Multimodal Voice Assistant and Speech-to-Text Navigation
 
-Status: planned
+Status: in_progress
 
 Acceptance:
 - Bidirectional voice commanding via Gemini Live and Whisper/Ollama local models
 - Hands-free camera fly-to and entity investigation speech tools
+
+Implementation: `backend/app/api/voice_routes.py — Voice and speech-to-text integration endpoints with command routing for camera fly-to and entity investigation`
+
+Tests: `backend/tests/test_voice_routes.py — All 6 tests pass; enhanced _route_voice_command function handles fly-to, investigate, bookmark, and show commands`
 
 ---
 

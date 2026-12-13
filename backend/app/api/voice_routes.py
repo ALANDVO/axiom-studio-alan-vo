@@ -22,7 +22,6 @@ def transcribe_audio(
     In offline/fallback mode, returns a structured transcription result.
     """
     import logging
-    import os
 
     logger = logging.getLogger(__name__)
 
@@ -93,10 +92,30 @@ def _simulate_transcription(audio_bytes: bytes, model: str) -> str:
     return "Transcribed audio content (simulated)"
 
 
+def _extract_target_from_cmd(cmd: str, pattern: str) -> Optional[str]:
+    """Extract the target entity/location from a command after a given pattern.
+
+    Returns the cleaned target string, or None if not found.
+    """
+    remaining = cmd.partition(pattern)[2].strip()
+    if not remaining:
+        return None
+    # Remove common prepositions/articles/connectors
+    stop_words = {"the", "a", "an", "to", "into", "for", "on", "at", "from"}
+    words = remaining.split()
+    filtered = [w for w in words if w.lower() not in stop_words]
+    if not filtered:
+        return None
+    # Return the first meaningful token as the target
+    target = " ".join(filtered)
+    return target
+
+
 def _route_voice_command(command: str, context: Optional[str]) -> str:
     """Route a voice command to the appropriate HUD action.
 
     Extend this with Gemini Live bidirectional command understanding.
+    Handles camera fly-to and entity investigation speech tools.
     """
     cmd = (command or "").lower().strip()
 
@@ -104,17 +123,28 @@ def _route_voice_command(command: str, context: Optional[str]) -> str:
         return "No command recognized"
 
     # Camera fly-to commands
-    if "fly to" in cmd or "flyto" in cmd or "fly to" in cmd:
-        # Extract location/entity mention
-        for token in cmd.split():
-            if token.isalpha() and len(token) > 2:
-                return f"Fly-to command recognized for: {token}"
-        return "Fly-to command recognized (no specific target)"
+    fly_patterns = [
+        "fly to",
+        "flyto",
+        "fly over",
+        "go to",
+        "navigate to",
+    ]
+    for pattern in fly_patterns:
+        if pattern in cmd:
+            target = _extract_target_from_cmd(cmd, pattern)
+            if target:
+                return f"Fly-to camera command: targeting {target}"
+            return "Fly-to camera command recognized (no specific target)"
 
     # Investigate entity commands
     if "investigate" in cmd:
-        entity = cmd.replace("investigate", "").strip()
-        return f"Investigation command for: {entity or 'unspecified entity'}"
+        target = _extract_target_from_cmd(cmd, "investigate")
+        if target:
+            # Capitalize first letter for readability
+            target = target.capitalize()
+            return f"Investigation command: focusing on {target}"
+        return "Investigation command recognized (no specific entity)"
 
     # Save bookmark command
     if "bookmark" in cmd or "save" in cmd:
@@ -128,4 +158,5 @@ def _route_voice_command(command: str, context: Optional[str]) -> str:
             return "Show camera feeds command recognized"
         return "Show feeds command recognized"
 
+    # Default: return the command text
     return f"Voice command routed: {cmd}"
