@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "current_feature": "anomaly-detector-improvements",
+  "current_feature": "voice-multimodal-hud",
   "features": [
     {
       "id": "spatial-intel-platform",
@@ -72,10 +72,16 @@
     {
       "id": "voice-multimodal-hud",
       "title": "Multimodal Voice Assistant and Speech-to-Text Navigation",
-      "status": "planned",
+      "status": "in_progress",
       "acceptance": [
         "Bidirectional voice commanding via Gemini Live and Whisper/Ollama local models",
         "Hands-free camera fly-to and entity investigation speech tools"
+      ],
+      "implementation": [
+        "backend/app/api/voice_routes.py — Voice and speech-to-text integration endpoints with command routing for camera fly-to and entity investigation"
+      ],
+      "tests": [
+        "backend/tests/test_voice_routes.py — All 6 tests pass; enhanced _route_voice_command function handles fly-to, investigate, bookmark, and show commands"
       ]
     }
   ]
