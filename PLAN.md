@@ -52,7 +52,7 @@ Tests: `Manual API verification: /api/sdr/config, /api/sdr/start, /api/sdr/stop`
 
 ### voice-multimodal-hud — Multimodal Voice Assistant and Speech-to-Text Navigation
 
-Status: in_progress
+Status: done
 
 Acceptance:
 - Bidirectional voice commanding via Gemini Live and Whisper/Ollama local models
